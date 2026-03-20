@@ -1,0 +1,1100 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ernesto Carmenates Ricardo -- Curriculum Vitae</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --ink: #12171a;
+            --ink-mid: #3d4f58;
+            --ink-light: #7a9099;
+            --paper: #f5f0e8;
+            --paper-warm: #ede7d9;
+            --accent: #b5502a;
+            --accent-light: #e8c4b0;
+            --teal: #2a7080;
+            --teal-light: #a8d0d8;
+            --gold: #c9922a;
+            --rule: rgba(18,23,26,0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ── NOISE TEXTURE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* ── HEADER ── */
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 56px;
+            background: rgba(245,240,232,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 clamp(1.5rem, 5vw, 4rem);
+            z-index: 100;
+        }
+
+        .site-logo {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .logo-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* ── LANG SELECTOR ── */
+        .lang-wrap { position: relative; }
+        .lang-dots {
+            display: flex;
+            gap: 6px;
+            cursor: pointer;
+            padding: 7px 10px;
+            border-radius: 100px;
+            transition: background 0.2s;
+        }
+        .lang-dots:hover { background: var(--paper-warm); }
+        .lang-dot {
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+            transition: transform 0.15s;
+        }
+        .lang-dots:hover .lang-dot { transform: scale(1.08); }
+
+        .lang-dot.es:nth-child(1) { background: #fdfd96; }
+        .lang-dot.es:nth-child(2) { background: #ffb347; }
+        .lang-dot.es:nth-child(3) { background: #ff6961; }
+        .lang-dot.en:nth-child(1) { background: #f0f0f0; }
+        .lang-dot.en:nth-child(2) { background: #a7c7e7; }
+        .lang-dot.en:nth-child(3) { background: #faa0a0; }
+        .lang-dot.it:nth-child(1) { background: #a8e6a8; }
+        .lang-dot.it:nth-child(2) { background: #f0f0f0; }
+        .lang-dot.it:nth-child(3) { background: #ffb3b3; }
+        .lang-dot.fr:nth-child(1) { background: #a7c7e7; }
+        .lang-dot.fr:nth-child(2) { background: #f0f0f0; }
+        .lang-dot.fr:nth-child(3) { background: #ffb3b3; }
+        .lang-dot.pt:nth-child(1) { background: #a8e6a8; }
+        .lang-dot.pt:nth-child(2) { background: #fdfd96; }
+        .lang-dot.pt:nth-child(3) { background: #ffb3b3; }
+        .lang-dot.zh:nth-child(1) { background: #e63946; }
+        .lang-dot.zh:nth-child(2) { background: #f4a261; }
+        .lang-dot.zh:nth-child(3) { background: #e9c46a; }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-width: 150px;
+            z-index: 200;
+        }
+        .lang-dropdown.open { display: block; }
+        .lang-item {
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink-mid);
+            transition: background 0.15s, color 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .lang-item:hover { background: var(--paper); color: var(--ink); }
+        .lang-item.active { color: var(--accent); font-weight: 500; }
+        .lang-code {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+            background: var(--paper);
+            padding: 2px 5px;
+            border-radius: 3px;
+            border: 1px solid var(--rule);
+        }
+        .lang-item.active .lang-code { color: var(--accent); border-color: var(--accent-light); }
+
+        /* ── LAYOUT ── */
+        .cv-wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: clamp(5rem, 10vw, 7rem) clamp(1.5rem, 5vw, 3rem) 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── HERO SECTION ── */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: end;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 3rem;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-name em {
+            font-style: italic;
+            color: var(--teal);
+        }
+
+        .hero-title {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--ink-mid);
+            max-width: 480px;
+        }
+
+        .hero-location {
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+            color: var(--ink-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.35rem;
+        }
+
+        .hero-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .year-badge {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--paper-warm);
+            line-height: 1;
+            text-shadow: 2px 2px 0 var(--accent-light);
+            user-select: none;
+        }
+
+        .orcid-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            background: var(--teal);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 100px;
+        }
+
+        /* ── TWO-COLUMN BODY ── */
+        .cv-body {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+
+        /* ── RESPONSIVE ── */
+
+        /* Desktop: aside is a normal block — cards stack vertically in the 300px column */
+        .sidebar-as-grid {
+            display: block;
+            position: sticky;
+            top: 4.5rem;        /* clears the 56px fixed header */
+            align-self: start;  /* don't stretch to match main col height */
+            max-height: calc(100vh - 5rem);
+            overflow-y: auto;
+        }
+
+        /* Tablet ≤900px: sidebar drops below main, cards go 2-col */
+        @media (max-width: 900px) {
+            .cv-body { grid-template-columns: 1fr; gap: 0; }
+            .sidebar-as-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            .callout { grid-column: 1 / -1; }
+        }
+
+        /* Phone ≤600px */
+        @media (max-width: 600px) {
+            html, body { overflow-x: hidden; }
+
+            .site-header { padding: 0 1rem; height: 50px; }
+            .site-logo span { display: none; }
+            .cv-wrapper { padding: 4.5rem 1rem 2.5rem; }
+
+            .hero { grid-template-columns: 1fr; gap: 0; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+            .hero-badge { display: none; }
+            .hero-name { font-size: clamp(1.75rem, 8vw, 2.4rem); line-height: 1.1; }
+            .hero-title { font-size: 0.88rem; margin-top: 0.5rem; }
+            .hero-location { font-size: 0.76rem; flex-wrap: wrap; align-items: flex-start; }
+            .hero-location span { word-break: break-word; }
+            .hero-orcid { font-size: 0.65rem; }
+
+            .cv-section { margin-bottom: 1.75rem; }
+            .section-label { flex-wrap: wrap; gap: 0.4rem 0.5rem; }
+            .section-label-text { font-size: 0.6rem; letter-spacing: 0.1em; white-space: normal; word-break: break-word; }
+            .section-label::after { display: none; }
+
+            .bio-text { font-size: 0.88rem; line-height: 1.7; padding-left: 0.9rem; }
+
+            .pub-item { grid-template-columns: 18px 1fr; gap: 0.35rem; padding: 0.7rem 0; }
+            .pub-num { font-size: 0.58rem; }
+            .pub-title { font-size: 0.84rem; }
+            .pub-journal { font-size: 0.72rem; }
+            .pub-year { font-size: 0.58rem; padding: 1px 5px; display: block; margin-top: 0.2rem; }
+
+            .timeline li { font-size: 0.76rem; padding: 0.5rem 0 0.5rem 1rem; line-height: 1.5; }
+            .event-role { display: block; font-size: 0.54rem; margin: 3px 0 0 0; width: fit-content; }
+
+            .sidebar-as-grid { display: grid; grid-template-columns: 1fr; margin-top: 1rem; }
+            .sidebar-card { padding: 1rem; border-radius: 12px; }
+            .callout { padding: 1rem 1.1rem; }
+            .callout-grid { gap: 0.6rem; }
+            .callout-num { font-size: 1.9rem; }
+            .callout-label { font-size: 0.58rem; letter-spacing: 0.06em; }
+            .kw-tag { font-size: 0.7rem; padding: 0.22rem 0.55rem; }
+            .info-row { font-size: 0.78rem; gap: 0.5rem; align-items: flex-start; }
+            .info-val { word-break: break-word; overflow-wrap: anywhere; }
+            .info-label { word-break: break-word; }
+            .info-icon { flex-shrink: 0; }
+            .degree-chip { font-size: 0.75rem; padding: 0.4rem 0.75rem; flex-wrap: wrap; }
+
+            .footer-top { flex-direction: column; gap: 0.75rem; }
+            .footer-contact-grid { flex-direction: column; gap: 0.45rem; }
+            .footer-contact-item { font-size: 0.78rem; }
+            .footer-contact-icon { width: 24px; height: 24px; font-size: 0.8rem; }
+            .footer-note { font-size: 0.58rem; word-break: break-word; }
+        }
+
+        /* ── SECTIONS ── */
+        .cv-section {
+            margin-bottom: 2.8rem;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .section-label-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            white-space: normal;   /* allow wrap on small screens */
+        }
+
+        .section-label-icon {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .hero-orcid {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 0.6rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            color: var(--ink-light);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .hero-orcid:hover { color: #A6CE39; }
+
+        /* ── BIO ── */
+        .bio-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--ink-mid);
+            border-left: 3px solid var(--teal-light);
+            padding-left: 1.25rem;
+        }
+
+        /* ── PUBLICATION ITEMS ── */
+        .pub-item {
+            display: grid;
+            grid-template-columns: 28px 1fr;
+            gap: 0.75rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--rule);
+        }
+        .pub-item:last-child { border-bottom: none; }
+
+        .pub-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--ink-light);
+            padding-top: 3px;
+        }
+
+        .pub-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.4;
+            margin-bottom: 0.25rem;
+        }
+
+        .pub-journal {
+            font-size: 0.78rem;
+            color: var(--ink-light);
+            font-style: italic;
+        }
+
+        .pub-year {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-top: 0.3rem;
+            font-style: normal;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--rule);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            animation: fadeUp 0.8s ease both;
+        }
+
+        /* ── KEYWORDS ── */
+        .kw-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .kw-tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.75rem;
+            border-radius: 100px;
+            background: var(--paper);
+            color: var(--teal);
+            border: 1px solid var(--teal-light);
+            transition: background 0.15s, color 0.15s;
+            cursor: default;
+        }
+        .kw-tag:hover {
+            background: var(--teal);
+            color: white;
+        }
+
+        /* ── TIMELINE (courses/events) ── */
+        .timeline {
+            list-style: none;
+        }
+        .timeline li {
+            position: relative;
+            padding: 0.6rem 0 0.6rem 1.4rem;
+            font-size: 0.82rem;
+            color: var(--ink-mid);
+            border-left: 1px solid var(--teal-light);
+            line-height: 1.5;
+        }
+        .timeline li::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 1rem;
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+        .timeline li strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* ── EVENT TAGS ── */
+        .event-role {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.08em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        .role-ponente { background: #fde8c8; color: #9a5c0a; }
+        .role-conferencista { background: #c8e6e8; color: #1a5f6a; }
+        .role-participante { background: #e8e0f0; color: #5a3a7a; }
+
+        /* ── EMPLOYMENT INFO ── */
+        .info-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed var(--rule);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-icon { color: var(--accent); font-size: 0.9rem; margin-top: 2px; flex-shrink: 0; }
+        .info-val { color: var(--ink-mid); }
+        .info-label { font-weight: 500; color: var(--ink); font-size: 0.78rem; }
+
+        /* ── ACCENT CALLOUT ── */
+        .callout {
+            background: linear-gradient(135deg, var(--teal) 0%, #1a4e5a 100%);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        .callout-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .callout-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-family: 'DM Mono', monospace;
+        }
+        .callout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* ── CONTACT FOOTER ── */
+        .cv-footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--rule);
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .footer-contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.5rem;
+        }
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            color: var(--ink-mid);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .footer-contact-item:hover { color: var(--accent); }
+        .footer-contact-icon {
+            width: 28px; height: 28px;
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .icon-whatsapp { background: #d9f5e5; color: #1a7a4a; }
+        .icon-telegram { background: #d4eaf7; color: #1a6fa8; }
+        .icon-email    { background: #fde8c8; color: #9a5c0a; }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--rule);
+        }
+        .footer-note {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--ink-light);
+            letter-spacing: 0.05em;
+        }
+        .footer-contact-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 0.6rem;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .cv-section:nth-child(1) { animation-delay: 0.05s; }
+        .cv-section:nth-child(2) { animation-delay: 0.12s; }
+        .cv-section:nth-child(3) { animation-delay: 0.19s; }
+        .cv-section:nth-child(4) { animation-delay: 0.26s; }
+        .cv-section:nth-child(5) { animation-delay: 0.33s; }
+        .sidebar-card:nth-child(1) { animation-delay: 0.1s; }
+        .sidebar-card:nth-child(2) { animation-delay: 0.2s; }
+        .sidebar-card:nth-child(3) { animation-delay: 0.3s; }
+        .sidebar-card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* degree chip */
+        .degree-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--paper-warm);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: linear-gradient(135deg, var(--teal) 0%, #1a4e5a 100%);
+            border-radius: 14px;
+            margin: 2.5rem 0 0;
+            padding: 1.25rem 2rem;
+        }
+        .stats-bar-inner {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+        .stat-item .callout-num { font-size: 2.5rem; }
+        .stat-item .callout-label { font-size: 0.72rem; opacity: 0.85; }
+
+        /* On mobile, show as 2x2 grid */
+        @media (max-width: 600px) {
+            .stats-bar { padding: 1rem; border-radius: 12px; margin-top: 1.5rem; }
+            .stats-bar-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
+            .stat-item .callout-num { font-size: 1.9rem; }
+            .stat-item .callout-label { font-size: 0.58rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="site-logo">
+        <div class="logo-dot"></div>
+        <span>Curriculum Vitae</span>
+    </div>
+    <div class="lang-wrap">
+        <div class="lang-dots" id="langBtn">
+            <div class="lang-dot es" id="ld1"></div>
+            <div class="lang-dot es" id="ld2"></div>
+            <div class="lang-dot es" id="ld3"></div>
+        </div>
+        <div class="lang-dropdown" id="langMenu">
+            <div class="lang-item active" data-lang="es"><span class="lang-code">ES</span> Español</div>
+            <div class="lang-item" data-lang="en"><span class="lang-code">EN</span> English</div>
+            <div class="lang-item" data-lang="pt"><span class="lang-code">PT</span> Português</div>
+            <div class="lang-item" data-lang="it"><span class="lang-code">IT</span> Italiano</div>
+            <div class="lang-item" data-lang="fr"><span class="lang-code">FR</span> Français</div>
+            <div class="lang-item" data-lang="zh"><span class="lang-code">ZH</span> 中文</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="cv-wrapper">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <h1 class="hero-name">Dr. Ernesto<br><em>Carmenates</em> Ricardo</h1>
+            <p class="hero-title" id="profesion-text">Especialista de Primer grado en Microbiología</p>
+            <p class="hero-location">
+                <i class="bi bi-geo-alt"></i>
+                <span id="centro-trabajo-text">Centro Provincial de Higiene, Epidemiología y Microbiología, Holguín, Cuba</span>
+            </p>
+            <a class="hero-orcid" href="https://orcid.org/0000-0003-1700-6372" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 256 256" style="display:inline;vertical-align:middle;margin-right:5px"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path d="M86 175V80h-20v95h20zm-10-107a12 12 0 100-24 12 12 0 000 24zm44 107V115c0-8 7-15 16-15s16 7 16 15v60h20v-63c0-20-16-36-36-36s-36 16-36 36v63h20z" fill="white"/></svg>
+                0000-0003-1700-6372
+            </a>
+        </div>
+        <div class="hero-badge">
+            <div class="year-badge">2026</div>
+            <div class="orcid-tag">CUBA · MED</div>
+        </div>
+    </section>
+
+    <!-- BODY GRID -->
+    <div class="cv-body">
+
+        <!-- MAIN COLUMN -->
+        <div>
+
+            <!-- BIO -->
+            <div class="cv-section">
+                <div class="section-label">
+                    <i class="bi bi-person section-label-icon"></i>
+                    <span class="section-label-text" id="bio-title">Biografía</span>
+                </div>
+                <p class="bio-text" id="bio-text">Especialista en Microbiología con dedicación al diagnóstico de tuberculosis, el ensayo Xpert MTB/RIF Ultra y la gestión de información en salud. Desarrolla bases de datos y herramientas informáticas para laboratorios de microbiología. Labora en el Laboratorio de Tuberculosis del Centro Provincial de Higiene, Epidemiología y Microbiología de Holguín, Cuba. Ha publicado artículos en revistas arbitradas y participado como ponente y conferencista en eventos científicos nacionales.</p>
+            </div>
+
+            <!-- PUBLICACIONES -->
+            <div class="cv-section">
+                <div class="section-label">
+                    <i class="bi bi-journal-bookmark section-label-icon"></i>
+                    <span class="section-label-text" id="works-title">Obras · Artículos</span>
+                </div>
+                <div id="publications-list">
+                    <div class="pub-item">
+                        <span class="pub-num">01</span>
+                        <div>
+                            <div class="pub-title">Elementos claves para evitar la contaminación en el Laboratorio de Biología Molecular de la provincia Holguín</div>
+                            <div class="pub-journal">Revista Cubana de Medicina Tropical<span class="pub-year">2022 · Vol. 74, No. 3</span></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <span class="pub-num">02</span>
+                        <div>
+                            <div class="pub-title">Mapa Microbiológico: software para los laboratorios de microbiología</div>
+                            <div class="pub-journal">Revista Cubana de Informática Médica -- <em id="pub-author-label">Autor principal</em><span class="pub-year">2023 · Vol. 15, No. 2</span></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <span class="pub-num">03</span>
+                        <div>
+                            <div class="pub-title">Diagnóstico de tuberculosis con ensayo Xpert® MTB/RIF en la región oriental de Cuba</div>
+                            <div class="pub-journal">Revista Información Científica -- <em id="pub-author-label2">Autor principal</em><span class="pub-year">2024 · Vol. 103</span></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <span class="pub-num">04</span>
+                        <div>
+                            <div class="pub-title">Hidradenitis supurativa: informe de caso</div>
+                            <div class="pub-journal">Acta Médica del Centro<span class="pub-year">2024 · Vol. 18, No. 3</span></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <span class="pub-num">05</span>
+                        <div>
+                            <div class="pub-title">Mejorando la gestión de información en el laboratorio de Tuberculosis de Holguín. Cuba</div>
+                            <div class="pub-journal">Revista Cubana de Informática Médica<span class="pub-year">2025 · Vol. 17</span></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <span class="pub-num">06</span>
+                        <div>
+                            <div class="pub-title">Base de datos para la gestión informacional del ensayo Xpert MTB/RIF. Cuba</div>
+                            <div class="pub-journal">Revista Cubana de Informática Médica<span class="pub-year">2025 · Vol. 17</span></div>
+                        </div>
+                    </div>
+                    <div class="pub-item">
+                        <span class="pub-num">07</span>
+                        <div>
+                            <div class="pub-title">Resultados de ensayo Xpert MTB/RIF Ultra en Holguín: un estudio transversal</div>
+                            <div class="pub-journal" id="pub-in-press">Revista Cubana de Medicina Tropical -- <em id="pub-in-press-label">Aceptado, en edición</em><span class="pub-year" id="pub-in-press-year">En edición</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENTOS -->
+            <div class="cv-section">
+                <div class="section-label">
+                    <i class="bi bi-calendar3 section-label-icon"></i>
+                    <span class="section-label-text" id="events-title">Jornadas y eventos científicos</span>
+                </div>
+                <ul class="timeline" id="events-list">
+                    <li><strong>Jornada Científica Arbovirosis</strong> -- 06/12/2019 <span class="event-role role-ponente">Ponente</span></li>
+                    <li><strong>Jornada 55 Aniversario Hosp. "Vladimir Ilich Lenin"</strong> -- 05/11/2020 <span class="event-role role-ponente">Ponente</span></li>
+                    <li><strong>Jornada ANIR, Hosp. Pediátrico "Octavio de la Concepción"</strong> -- 14/10/2021 <span class="event-role role-ponente">Ponente</span></li>
+                    <li><strong>1ra Encuesta Nacional de Parasitismo Intestinal -- Región Oriental</strong></li>
+                    <li><strong>I Taller virtual de resistencia a los antimicrobianos</strong> <span class="event-role role-participante">Participante · 1 crédito</span></li>
+                    <li><strong>I Taller virtual de resistencia a los antimicrobianos</strong> <span class="event-role role-ponente">Ponente · 2 créditos</span></li>
+                    <li><strong>COVID-19: ¿Qué hay nuevo en la vacunación?</strong> <span class="event-role role-participante">Curso diferido</span></li>
+                    <li><strong>GenomaCentro 2023</strong> -- 15–16/12/2023 <span class="event-role role-participante">Participante · 1 crédito</span></li>
+                    <li><strong>I Taller Provincial de Tuberculosis y Enfermedades Respiratorias Asociadas</strong> -- 12/04/2024 <span class="event-role role-conferencista">Conferencista · 1 crédito</span></li>
+                    <li><strong>III Jornada Científica APSGibara 2024</strong> -- 31/05/2024</li>
+                    <li><strong>I Taller de vigilancia entomo-virológica en vectores de arbovirus</strong> -- 17–20/03/2025</li>
+                    <li><strong>II Curso de identificación de culicoide vectores de Oropouche</strong> -- 17–20/03/2025 <span class="event-role role-participante">2 créditos</span></li>
+                </ul>
+            </div>
+
+            <!-- CURSOS IMPARTIDOS -->
+            <div class="cv-section">
+                <div class="section-label">
+                    <i class="bi bi-easel section-label-icon"></i>
+                    <span class="section-label-text" id="courses-taught-title">Docencia impartida</span>
+                </div>
+                <ul class="timeline" id="courses-taught-list">
+                    <li>Microbiología sanitaria -- estudiantes 1er año análisis clínico (2021–2022, 8 semanas)</li>
+                    <li>Microbiología clínica -- estudiantes 1er año bioanálisis clínico (2022–2023, 25 semanas)</li>
+                    <li>Micobacterias -- estudiantes 2do año especialidad Microbiología (2022–2023, 8 semanas)</li>
+                    <li>Micobacterias -- estudiantes 2do año especialidad Microbiología (2023–2024, 8 semanas)</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar-as-grid">
+
+
+            <!-- PALABRAS CLAVE -->
+            <div class="sidebar-card">
+                <div class="section-label">
+                    <i class="bi bi-tags section-label-icon"></i>
+                    <span class="section-label-text" id="keywords-title">Palabras clave</span>
+                </div>
+                <div class="kw-cloud" id="kw-cloud">
+                    <span class="kw-tag">Tuberculosis</span>
+                    <span class="kw-tag">Xpert MTB/RIF Ultra</span>
+                    <span class="kw-tag">PCR</span>
+                    <span class="kw-tag" id="kw-health-info">Gestión de información en salud</span>
+                    <span class="kw-tag" id="kw-db">Bases de datos</span>
+                    <span class="kw-tag">MS Access</span>
+                    <span class="kw-tag" id="kw-english">Idioma inglés</span>
+                    <span class="kw-tag">Microbiología</span>
+                    <span class="kw-tag" id="kw-mol">Biología molecular</span>
+                    <span class="kw-tag" id="kw-it">Informática médica</span>
+                </div>
+            </div>
+
+            <!-- EMPLEO -->
+            <div class="sidebar-card">
+                <div class="section-label">
+                    <i class="bi bi-building section-label-icon"></i>
+                    <span class="section-label-text" id="employment-title">Empleo</span>
+                </div>
+                <div class="info-row">
+                    <i class="bi bi-hospital info-icon"></i>
+                    <div>
+                        <div class="info-label" id="employment-center">Centro Provincial de Higiene, Epidemiología y Microbiología</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <i class="bi bi-geo-alt info-icon"></i>
+                    <div class="info-val" id="employment-address">Libertad 36, Rpto. El Llano, Holguín, Cuba</div>
+                </div>
+                <div class="info-row">
+                    <i class="bi bi-telephone info-icon"></i>
+                    <div class="info-val" id="employment-phone">24423424</div>
+                </div>
+                <div class="info-row">
+                    <i class="bi bi-person-badge info-icon"></i>
+                    <div class="info-val" id="employment-role">Laboratorio de Tuberculosis</div>
+                </div>
+                <div class="info-row">
+                    <i class="bi bi-envelope info-icon"></i>
+                    <div class="info-val" id="email-text"></div>
+                </div>
+            </div>
+
+            <!-- EDUCACIÓN -->
+            <div class="sidebar-card">
+                <div class="section-label">
+                    <i class="bi bi-mortarboard section-label-icon"></i>
+                    <span class="section-label-text" id="education-title">Educación</span>
+                </div>
+                <div class="degree-chip">
+                    <i class="bi bi-award"></i>
+                    <span id="degree-value">Especialista en Microbiología</span>
+                </div>
+                <p style="font-size:0.78rem;color:var(--ink-light);margin-bottom:0.75rem;font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;" id="courses-received-title">Postgrado recibido</p>
+                <ul class="timeline" id="courses-list" style="font-size:0.78rem;">
+                    <li>HTML -- <em>SoloLearn</em>. Cert. CT-YNPMKJVZ. 01/09/2019</li>
+                    <li>Diagnóstico microscópico de la malaria -- <em>OPS/Campus Virtual de Salud Pública</em>. 10 h. 01/03/2022</li>
+                    <li>SQL -- <em>SoloLearn</em>. Cert. CT-RIYCVDTD. 16/09/2022</li>
+                    <li>III Taller: vigilancia de patógenos relacionados con las IAAS (1 crédito)</li>
+                    <li>Taller virtual: diagnóstico microbiológico materno-infantil (2 créditos)</li>
+                    <li>Actualización de algoritmos para el diagnóstico y vigilancia microbiológica de infecciones respiratorias agudas comunitarias. 3–4/04/2024. La Habana</li>
+                    <li>Actualización de la vigilancia de <em>Vibrio cholerae</em> epidémico. 22/04/2024. La Habana</li>
+                    <li>Manejo Clínico de la Coinfección TB/<em>VIH</em> -- <em>OPS/Campus Virtual de Salud Pública</em>. 60 h · 85 %. 19/03/2026</li>
+                </ul>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- STATS BAR (full-width below main content) -->
+    <div class="stats-bar">
+        <div class="stats-bar-inner">
+            <div class="stat-item"><div class="callout-num">7</div><div class="callout-label" id="stat-pub">Publicaciones</div></div>
+            <div class="stat-item"><div class="callout-num">12</div><div class="callout-label" id="stat-events">Eventos</div></div>
+            <div class="stat-item"><div class="callout-num">4</div><div class="callout-label" id="stat-courses">Cursos dados</div></div>
+            <div class="stat-item"><div class="callout-num">8</div><div class="callout-label" id="stat-pgcourses">Postgrados</div></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="cv-footer">
+        <div class="footer-top">
+            <div>
+                <p class="footer-contact-label" id="contact-label">Contacto personal</p>
+                <div class="footer-contact-grid">
+                    <a class="footer-contact-item" href="https://wa.me/5353866494">
+                        <span class="footer-contact-icon icon-whatsapp"><i class="bi bi-whatsapp"></i></span>
+                        <span>(+53) 53866494</span>
+                    </a>
+                    <a class="footer-contact-item" href="https://t.me/e_carmenates">
+                        <span class="footer-contact-icon icon-telegram"><i class="bi bi-telegram"></i></span>
+                        <span>t.me/e_carmenates</span>
+                    </a>
+                    <a class="footer-contact-item" id="personal-email-link" href="#">
+                        <span class="footer-contact-icon icon-email"><i class="bi bi-envelope"></i></span>
+                        <span id="personal-email-text"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-note" id="footer-note">Holguín, Cuba -- Ernesto Carmenates Ricardo</p>
+            <p class="footer-note" id="footer-date">Cargando fecha...</p>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+const T = {
+    es: {
+        profesion:"Especialista de Primer grado en Microbiología",
+        centro_trabajo:"Centro Provincial de Higiene, Epidemiología y Microbiología, Holguín, Cuba",
+        bio_title:"Biografía",
+        bio_text:"Especialista en Microbiología con dedicación al diagnóstico de tuberculosis, el ensayo Xpert MTB/RIF Ultra y la gestión de información en salud. Desarrolla bases de datos y herramientas informáticas para laboratorios de microbiología. Labora en el Laboratorio de Tuberculosis del Centro Provincial de Higiene, Epidemiología y Microbiología de Holguín, Cuba. Ha publicado artículos en revistas arbitradas y participado como ponente y conferencista en eventos científicos nacionales.",
+        keywords_title:"Palabras clave",
+        keywords:["Tuberculosis","Xpert MTB/RIF Ultra","PCR","Gestión de información en salud","Bases de datos","MS Access","Idioma inglés","Microbiología","Biología molecular","Informática médica"],
+        employment_title:"Empleo",employment_center:"Centro Provincial de Higiene, Epidemiología y Microbiología",employment_address:"Libertad 36, Rpto. El Llano, Holguín, Cuba",employment_phone:"24423424",employment_role:"Laboratorio de Tuberculosis",
+        education_title:"Educación",degree_value:"Especialista en Microbiología",courses_received_title:"Postgrado recibido",
+        courses_taught_title:"Docencia impartida",events_title:"Jornadas y eventos científicos",works_title:"Obras · Artículos",
+        pub_in_press_label:"Aceptado, en edición",pub_in_press_year:"En edición",
+        stat_pub:"Publicaciones",stat_events:"Eventos",stat_courses:"Cursos dados",stat_pgcourses:"Postgrados",
+        contact_label:"Contacto personal",footer_note:"Holguín, Cuba — Dr. Ernesto Carmenates Ricardo",footer_date_prefix:"Consultado el"
+    },
+    en: {
+        profesion:"First Degree Specialist in Microbiology",
+        centro_trabajo:"Provincial Center of Hygiene, Epidemiology and Microbiology, Holguín, Cuba",
+        bio_title:"Biography",
+        bio_text:"Microbiology specialist focused on tuberculosis diagnosis, the Xpert MTB/RIF Ultra assay, and health information management. Develops databases and informatics tools for microbiology laboratories. Works at the Tuberculosis Laboratory of the Provincial Center of Hygiene, Epidemiology and Microbiology in Holguín, Cuba. Has published in peer-reviewed journals and participated as speaker and lecturer at national scientific events.",
+        keywords_title:"Keywords",
+        keywords:["Tuberculosis","Xpert MTB/RIF Ultra","PCR","Health information management","Databases","MS Access","English language","Microbiology","Molecular biology","Medical informatics"],
+        employment_title:"Employment",employment_center:"Provincial Center of Hygiene, Epidemiology and Microbiology",employment_address:"Libertad 36, Rpto. El Llano, Holguín, Cuba",employment_phone:"24423424",employment_role:"Tuberculosis Laboratory",
+        education_title:"Education",degree_value:"Specialist in Microbiology",courses_received_title:"Postgraduate training",
+        courses_taught_title:"Teaching",events_title:"Scientific meetings and events",works_title:"Works · Articles",
+        pub_in_press_label:"Accepted, in editing",pub_in_press_year:"In editing",
+        stat_pub:"Publications",stat_events:"Events",stat_courses:"Courses taught",stat_pgcourses:"Postgrad courses",
+        contact_label:"Personal contact",footer_note:"Holguín, Cuba — Dr. Ernesto Carmenates Ricardo",footer_date_prefix:"Retrieved"
+    },
+    pt: {
+        profesion:"Especialista de Primeiro Grau em Microbiologia",
+        centro_trabajo:"Centro Provincial de Higiene, Epidemiologia e Microbiologia, Holguín, Cuba",
+        bio_title:"Biografia",
+        bio_text:"Especialista em Microbiologia com foco no diagnóstico de tuberculose, o ensaio Xpert MTB/RIF Ultra e a gestão de informações em saúde. Desenvolve bancos de dados e ferramentas informáticas para laboratórios de microbiologia. Trabalha no Laboratório de Tuberculose do Centro Provincial de Higiene, Epidemiologia e Microbiologia de Holguín, Cuba. Publicou em revistas arbitradas e participou como palestrante em eventos científicos nacionais.",
+        keywords_title:"Palavras-chave",
+        keywords:["Tuberculose","Xpert MTB/RIF Ultra","PCR","Gestão de informações em saúde","Bancos de dados","MS Access","Língua inglesa","Microbiologia","Biologia molecular","Informática médica"],
+        employment_title:"Emprego",employment_center:"Centro Provincial de Higiene, Epidemiologia e Microbiologia",employment_address:"Libertad 36, Rpto. El Llano, Holguín, Cuba",employment_phone:"24423424",employment_role:"Laboratório de Tuberculose",
+        education_title:"Educação",degree_value:"Especialista em Microbiologia",courses_received_title:"Pós-graduação recebida",
+        courses_taught_title:"Ensino ministrado",events_title:"Jornadas e eventos científicos",works_title:"Obras · Artigos",
+        pub_in_press_label:"Aceito, em edição",pub_in_press_year:"Em edição",
+        stat_pub:"Publicações",stat_events:"Eventos",stat_courses:"Cursos dados",stat_pgcourses:"Pós-graduações",
+        contact_label:"Contato pessoal",footer_note:"Holguín, Cuba — Dr. Ernesto Carmenates Ricardo",footer_date_prefix:"Consultado em"
+    },
+    it: {
+        profesion:"Specialista di Primo Grado in Microbiologia",
+        centro_trabajo:"Centro Provinciale di Igiene, Epidemiologia e Microbiologia, Holguín, Cuba",
+        bio_title:"Biografia",
+        bio_text:"Specialista in microbiologia focalizzato sulla diagnosi della tubercolosi, il test Xpert MTB/RIF Ultra e la gestione delle informazioni sanitarie. Sviluppa database e strumenti informatici per laboratori di microbiologia. Lavora presso il Laboratorio di Tubercolosi del Centro Provinciale di Igiene, Epidemiologia e Microbiologia di Holguín, Cuba. Ha pubblicato su riviste peer-reviewed e partecipato come relatore a eventi scientifici nazionali.",
+        keywords_title:"Parole chiave",
+        keywords:["Tubercolosi","Xpert MTB/RIF Ultra","PCR","Gestione delle informazioni sanitarie","Database","MS Access","Lingua inglese","Microbiologia","Biologia molecolare","Informatica medica"],
+        employment_title:"Impiego",employment_center:"Centro Provinciale di Igiene, Epidemiologia e Microbiologia",employment_address:"Libertad 36, Rpto. El Llano, Holguín, Cuba",employment_phone:"24423424",employment_role:"Laboratorio di Tubercolosi",
+        education_title:"Istruzione",degree_value:"Specialista in Microbiologia",courses_received_title:"Formazione post-laurea",
+        courses_taught_title:"Insegnamento",events_title:"Convegni ed eventi scientifici",works_title:"Opere · Articoli",
+        pub_in_press_label:"Accettato, in redazione",pub_in_press_year:"In redazione",
+        stat_pub:"Pubblicazioni",stat_events:"Convegni",stat_courses:"Corsi tenuti",stat_pgcourses:"Post-laurea",
+        contact_label:"Contatti personali",footer_note:"Holguín, Cuba — Dr. Ernesto Carmenates Ricardo",footer_date_prefix:"Consultato il"
+    },
+    fr: {
+        profesion:"Spécialiste de Premier Grade en Microbiologie",
+        centro_trabajo:"Centre Provincial d\'Hygiène, d\'Épidémiologie et de Microbiologie, Holguín, Cuba",
+        bio_title:"Biographie",
+        bio_text:"Spécialiste en microbiologie axé sur le diagnostic de la tuberculose, le test Xpert MTB/RIF Ultra et la gestion de l\'information en santé. Développe des bases de données et des outils informatiques pour les laboratoires de microbiologie. Travaille au Laboratoire de Tuberculose du Centre Provincial d\'Hygiène, d\'Épidémiologie et de Microbiologie de Holguín, Cuba. A publié dans des revues à comité de lecture et participé comme conférencier à des événements scientifiques nationaux.",
+        keywords_title:"Mots-clés",
+        keywords:["Tuberculose","Xpert MTB/RIF Ultra","PCR","Gestion de l\'information en santé","Bases de données","MS Access","Langue anglaise","Microbiologie","Biologie moléculaire","Informatique médicale"],
+        employment_title:"Emploi",employment_center:"Centre Provincial d\'Hygiène, d\'Épidémiologie et de Microbiologie",employment_address:"Libertad 36, Rpto. El Llano, Holguín, Cuba",employment_phone:"24423424",employment_role:"Laboratoire de Tuberculose",
+        education_title:"Formation",degree_value:"Spécialiste en Microbiologie",courses_received_title:"Formation continue reçue",
+        courses_taught_title:"Enseignement dispensé",events_title:"Journées et événements scientifiques",works_title:"Œuvres · Articles",
+        pub_in_press_label:"Accepté, en édition",pub_in_press_year:"En édition",
+        stat_pub:"Publications",stat_events:"Événements",stat_courses:"Cours dispensés",stat_pgcourses:"Formations",
+        contact_label:"Contact personnel",footer_note:"Holguín, Cuba — Dr. Ernesto Carmenates Ricardo",footer_date_prefix:"Consulté le"
+    },
+    zh: {
+        profesion:"微生物学一级专家",
+        centro_trabajo:"奥尔金省卫生、流行病学与微生物学中心，古巴奥尔金",
+        bio_title:"个人简介",
+        bio_text:"微生物学专家，专注于结核病诊断、Xpert MTB/RIF Ultra检测及卫生信息管理。为微生物学实验室开发数据库和信息工具。就职于古巴奥尔金省卫生、流行病学与微生物学中心结核病实验室。在同行评审期刊发表多篇文章，并在国内科学会议担任演讲人。",
+        keywords_title:"关键词",
+        keywords:["结核病","Xpert MTB/RIF Ultra","PCR","卫生信息管理","数据库","MS Access","英语","微生物学","分子生物学","医学信息学"],
+        employment_title:"工作经历",employment_center:"奥尔金省卫生、流行病学与微生物学中心",employment_address:"Libertad 36, Rpto. El Llano, 奥尔金, 古巴",employment_phone:"24423424",employment_role:"结核病实验室",
+        education_title:"教育背景",degree_value:"微生物学专家",courses_received_title:"研究生课程",
+        courses_taught_title:"授课",events_title:"学术会议与科学活动",works_title:"著作·文章",
+        pub_in_press_label:"已接受，编辑中",pub_in_press_year:"编辑中",
+        stat_pub:"发表文章",stat_events:"参会",stat_courses:"授课数",stat_pgcourses:"研修课程",
+        contact_label:"个人联系方式",footer_note:"奥尔金，古巴 — Dr. Ernesto Carmenates Ricardo",footer_date_prefix:"查阅日期"
+    }
+};
+
+const IDS = ['profesion-text','centro-trabajo-text','bio-title','bio-text',
+    'keywords-title',
+    'employment-title','employment-center','employment-address','employment-phone','employment-role',
+    'education-title','degree-value','courses-received-title','courses-taught-title','events-title',
+    'works-title','pub-in-press-label','pub-in-press-year',
+    'stat-pub','stat-events','stat-courses','stat-pgcourses',
+    'contact-label','footer-note'];
+
+const KEYS = ['profesion','centro_trabajo','bio_title','bio_text',
+    'keywords_title',
+    'employment_title','employment_center','employment_address','employment_phone','employment_role',
+    'education_title','degree_value','courses_received_title','courses_taught_title','events_title',
+    'works_title','pub_in_press_label','pub_in_press_year',
+    'stat_pub','stat_events','stat_courses','stat_pgcourses',
+    'contact_label','footer_note'];
+
+function renderKeywords(lang) {
+    const cloud = document.getElementById('kw-cloud');
+    if (!cloud) return;
+    cloud.innerHTML = T[lang].keywords.map(k => '<span class="kw-tag">' + k + '</span>').join('');
+}
+
+function renderDate(lang) {
+    const t = T[lang];
+    const loc = {es:'es-ES',en:'en-GB',pt:'pt-BR',it:'it-IT',fr:'fr-FR',zh:'zh-CN'};
+    const d = new Date().toLocaleDateString(loc[lang]||'es-ES',{day:'numeric',month:'long',year:'numeric'});
+    const el = document.getElementById('footer-date');
+    if (el) el.textContent = t.footer_date_prefix + ': ' + d;
+}
+
+function setLang(lang) {
+    const t = T[lang]; if (!t) return;
+    IDS.forEach((id,i) => {
+        const el = document.getElementById(id);
+        if (el && t[KEYS[i]] !== undefined) el.textContent = t[KEYS[i]];
+    });
+    const instEl = document.getElementById('email-text');
+    if (instEl) instEl.textContent = 'epihol' + '@' + 'infomed.sld.cu';
+    renderKeywords(lang);
+    renderDate(lang);
+    document.querySelectorAll('.lang-dot').forEach(d => { d.className = 'lang-dot ' + lang; });
+    document.querySelectorAll('.lang-item').forEach(li => { li.classList.toggle('active', li.dataset.lang === lang); });
+    document.getElementById('langMenu').classList.remove('open');
+}
+
+(function(){
+    const p = 'e.carmenates95' + '@' + 'gmail.com';
+    const a = document.getElementById('personal-email-link');
+    const s = document.getElementById('personal-email-text');
+    if (a) a.href = 'mailto:' + p;
+    if (s) s.textContent = p;
+})();
+
+const btn = document.getElementById('langBtn');
+const menu = document.getElementById('langMenu');
+btn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('open'); });
+document.addEventListener('click', () => menu.classList.remove('open'));
+menu.addEventListener('click', e => e.stopPropagation());
+menu.querySelectorAll('.lang-item').forEach(item => { item.addEventListener('click', () => setLang(item.dataset.lang)); });
+
+setLang('es');
+</script>
+</body>
+</html>
